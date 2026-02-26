@@ -1,0 +1,117 @@
+{
+  "name": "wpf-live-inspector",
+  "displayName": "WPF Live Inspector",
+  "description": "Display live WPF objects from a running application",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other", "Debuggers"],
+  "activationEvents": [
+    "onCommand:wpfInspector.connect",
+    "onCommand:wpfInspector.refresh",
+    "onView:wpfInspector.tree"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "wpfInspector.connect",
+        "title": "WPF Inspector: Connect"
+      },
+      {
+        "command": "wpfInspector.refresh",
+        "title": "WPF Inspector: Refresh"
+      },
+      {
+        "command": "wpfInspector.highlightNode",
+        "title": "WPF Inspector: Highlight Node"
+      },
+      {
+        "command": "wpfInspector.showDetails",
+        "title": "WPF Inspector: Show Details"
+      },
+      {
+        "command": "wpfInspector.setEndpoint",
+        "title": "WPF Inspector: Set Endpoint"
+      }
+    ],
+    "configuration": {
+      "title": "WPF Live Inspector",
+      "properties": {
+        "wpfInspector.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:47831",
+          "description": "Base URL for the in-process WPF inspector agent."
+        },
+        "wpfInspector.autoRefreshMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "Automatic refresh interval in milliseconds. Set to 0 to disable."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "wpfInspector",
+          "title": "WPF Inspector",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "wpfInspector": [
+        {
+          "id": "wpfInspector.tree",
+          "name": "Live Visual Tree"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "wpfInspector.connect",
+          "when": "view == wpfInspector.tree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "wpfInspector.refresh",
+          "when": "view == wpfInspector.tree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "wpfInspector.setEndpoint",
+          "when": "view == wpfInspector.tree",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "wpfInspector.showDetails",
+          "when": "view == wpfInspector.tree && viewItem == wpfNode",
+          "group": "inline@1"
+        },
+        {
+          "command": "wpfInspector.highlightNode",
+          "when": "view == wpfInspector.tree && viewItem == wpfNode",
+          "group": "inline@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "rimraf out",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/vscode": "^1.90.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.6.2"
+  }
+}

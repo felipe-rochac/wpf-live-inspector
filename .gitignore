@@ -1,0 +1,10 @@
+# Node
+extension/node_modules/
+extension/out/
+
+# .NET
+**/bin/
+**/obj/
+
+# VS Code
+.vscode/
